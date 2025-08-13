@@ -1,0 +1,18 @@
+<div class="d-flex justify-content-between"><h1>All restaurants</h1>
+<%= link_to "Add restaurant", new_restaurant_path %>
+<ul>
+</div>
+  <% @restaurants.each do |restaurant| %>
+      <div class="card" style="width: 18rem;" >
+    <img src="https://plus.unsplash.com/premium_photo-1661883237884-263e8de8869b?w=900&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8Mnx8cmVzdGF1cmFudHxlbnwwfHwwfHx8MA%3D%3D" class="card-img-top" alt="restaurant">
+    <div class="card-body">
+      <h5 class="card-title"><%= link_to restaurant.name, restaurant_path(restaurant) %></h5>
+    </div>
+    <ul class="list-group list-group-flush">
+      <li class="list-group-item"><strong>Address : </strong><%=restaurant.address %></li>
+      <li class="list-group-item"><strong>Phone : </strong><%=restaurant.phone_number %></li>
+      <li class="list-group-item"><strong>Category : </strong><%=restaurant.category %></li>
+    </ul>
+  </div>
+  <% end %>
+</ul>

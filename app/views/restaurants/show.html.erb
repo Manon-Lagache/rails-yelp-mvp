@@ -1,0 +1,22 @@
+
+<div class="card" style="width: 18rem;">
+  <img src="https://plus.unsplash.com/premium_photo-1661883237884-263e8de8869b?w=900&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8Mnx8cmVzdGF1cmFudHxlbnwwfHwwfHx8MA%3D%3D" class="card-img-top" alt="restaurant">
+  <div class="card-body">
+    <h5 class="card-title"><%= @restaurant.name %></h5>
+  </div>
+  <ul class="list-group list-group-flush">
+    <li class="list-group-item"><strong>Address : </strong><%= @restaurant.address %></li>
+    <li class="list-group-item"><strong>Phone : </strong><%= @restaurant.phone_number %></li>
+    <li class="list-group-item"><strong>Category : </strong><%= @restaurant.category %></li>
+  </ul>
+
+</div>
+<%= link_to "All restaurants", restaurants_path %>
+<%= link_to "Add review", new_restaurant_review_path(@restaurant) %>
+<div>
+  <h2>Reviews</h2>
+  <% @restaurant.reviews.each do |review| %>
+    <%= review.content %>
+  <p>Note : <%= review.rating %></p>
+  <% end %>
+</div>
